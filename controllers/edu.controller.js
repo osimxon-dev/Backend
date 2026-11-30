@@ -1,5 +1,4 @@
 const { Edu } = require("../model/eduSchema");
-const { User } = require("../model/userSchema");
 
 
 const postRegister = async (req, res) => {
