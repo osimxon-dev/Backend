@@ -25,6 +25,9 @@ connectToDB()
 const { users } = require("./routes/userRoute")
 app.use("/users", users)
 
+const { cars } = require("./routes/carRoute")
+app.use("/cars", cars)
+
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, () => {
