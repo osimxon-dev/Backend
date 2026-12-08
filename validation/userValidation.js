@@ -8,7 +8,6 @@ const registerValidationSchema = Joi.object({
 
     firstname: Joi.string().allow("").optional(),
     lastname: Joi.string().allow("").optional(),
-    email: Joi.string().email().optional(),
     birthday: Joi.string().optional(),
     jinsi: Joi.string().valid("male", "female").optional(),
     address: Joi.string().allow("").optional(),
@@ -19,7 +18,6 @@ const registerValidationSchema = Joi.object({
 const updateUserValidationSchema = Joi.object({
     username: Joi.string().trim().min(3).max(30).optional(),
     password: Joi.string().min(8).max(30).pattern(passwordPattern).optional(),
-    email: Joi.string().email().optional(),
     address: Joi.string().allow("").optional(),
     phone: Joi.string().pattern(/^\+998\d{9}$/).optional(),
 })

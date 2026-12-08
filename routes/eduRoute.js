@@ -8,17 +8,7 @@ const {
     updateEduValidationSchema
 } = require("../validation/eduValidation")
 
-const validateSchema = (schema) => (req, res, next) => {
-    const { error, value } = schema.validate(req.body, { abortEarly: false })
-    if (error) {
-        return res.status(400).json({
-            success: false,
-            message: error.details.map((detail) => detail.message).join(", "),
-        })
-    }
-    req.body = value
-    next()
-}
+const { validateSchema } = require("../middleware/validateSchema")
 
 edus.post("/register", validateSchema(eduValidationSchema), postRegister)
 edus.get("/getEdus", getEdus)

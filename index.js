@@ -28,6 +28,9 @@ app.use("/users", users)
 const { cars } = require("./routes/carRoute")
 app.use("/cars", cars)
 
+const { houses } = require("./routes/houseRoute")
+app.use("/houses", houses)
+
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, () => {
