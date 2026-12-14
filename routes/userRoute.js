@@ -3,14 +3,6 @@ const users = Router()
 
 const { postRegister, getUsers, getUsersBydId, deleteUser, updateUser, searchUser, postLogin } = require("../controllers/users.controller")
 
-const {
-    registerValidationSchema,
-    updateUserValidationSchema
-} = require("../validation/userValidation")
-
-
-const { validateSchema } = require("../middleware/validateSchema")
-
 /**
  * @swagger
  * tags:
@@ -65,7 +57,7 @@ const { validateSchema } = require("../middleware/validateSchema")
  *         description: Ichki server xatosi
  */
 
-users.post("/register", validateSchema(registerValidationSchema), postRegister)
+users.post("/register", postRegister)
 
 /**
  * @swagger
@@ -105,9 +97,32 @@ users.get("/getUsers", getUsers);
  *       '500':
  *         description: Ichki server xatosi
  */
-users.get("/getUserById/:id", getUserById);
 
 users.get("/getUsers/:id", getUsersBydId)
+
+/**
+ * @swagger
+ * /users/deleteUserById/{id}:
+ *   delete:
+ *     summary: Delete a user by ID
+ *     tags: [Users]
+ *     description: Delete a user with the provided ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         description: ID of the user to delete
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       '200':
+ *         description: User deleted successfully
+ *       '404':
+ *         description: User not found
+ *       '500':
+ *         description: Internal server error
+ */
+
 users.delete("/deleteUser/:id", deleteUser)
 
 /**
@@ -181,11 +196,36 @@ users.get("/searchUser", searchUser);
  *         description: Ichki server xatosi
  */
 
-users.put(
-  "/updateUserById/:id",
-  validateSchema(updateUserValidationSchema),
-  updateUser
-);
+users.put("/updateUserById/:id", updateUser);
+
+/**
+ * @swagger
+ * /users/postLogin:
+ *   post:
+ *     summary: Foydalanuvchini tizimga kirishi
+ *     tags: [Users]
+ *     description: Foydalanuvchini kiritilgan ma'lumotlar bilan tizimga kiritish
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               username:
+ *                 type: string
+ *                 description: Foydalanuvchining elektron pochta manzili
+ *               password:
+ *                 type: string
+ *                 description: Foydalanuvchining paroli
+ *     responses:
+ *       '200':
+ *         description: Foydalanuvchi muvaffaqiyatli tizimga kirdi
+ *       '401':
+ *         description: Noto'g'ri ma'lumotlar
+ *       '500':
+ *         description: Ichki server xatosi
+ */
 
 users.post("/postLogin", postLogin)
 
