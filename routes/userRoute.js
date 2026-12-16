@@ -51,6 +51,12 @@ const { postRegister, getUsers, getUsersBydId, deleteUser, updateUser, searchUse
  *               car_id: 
  *                 type: string
  *                 description: Foydalanuvchining avtomobili uchun ma'lumot
+ *               house_id:
+ *                 type: string
+ *                 description: Foydalanuvchining uyi ID si
+ *               edu_id:
+ *                 type: string
+ *                 description: Foydalanuvchining o'quv markazi ID si
  *     responses:
  *       '201':
  *         description: Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tdi
@@ -188,6 +194,15 @@ users.get("/searchUser", searchUser);
  *               phone:
  *                 type: number
  *                 description: Yangi telefon raqam
+ *               car_id:
+ *                 type: string
+ *                 description: Yangi avtomobil ID si
+ *               house_id:
+ *                 type: string
+ *                 description: Yangi uy ID si
+ *               edu_id:
+ *                 type: string
+ *                 description: Yangi o'quv markazi ID si
  *     responses:
  *       '200':
  *         description: Foydalanuvchi muvaffaqiyatli yangilandi

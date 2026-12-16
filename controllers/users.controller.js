@@ -13,7 +13,9 @@ const postRegister = async (req, res) => {
       jinsi,
       address,
       phone,
-      car_id
+      car_id,
+      house_id,
+      edu_id
     } = req.body;
     const existingUser = await User.findOne({ username });
 
@@ -35,7 +37,9 @@ const postRegister = async (req, res) => {
         address,
         phone,
         password: hashedPassword,
-        car_id
+        car_id,
+        house_id,
+        edu_id
       });
       await newUser.save();
       return res.status(201).json({
@@ -54,7 +58,10 @@ const postRegister = async (req, res) => {
 
 const getUsers = async (req, res) => {
   try {
-    const users = await User.find({});
+    const users = await User.find({})
+      .populate("car_id")
+      .populate("house_id")
+      .populate("edu_id");
     res.json({
       success: true,
       message: "Barcha foydalanuvchilar ro'yxati olingan.",
@@ -72,7 +79,10 @@ const getUsersBydId = async (req, res) => {
   try {
     const userId = req.params.id;
 
-    const user = await User.findById(userId).populate("car_id");
+    const user = await User.findById(userId)
+      .populate("car_id")
+      .populate("house_id")
+      .populate("edu_id");
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
@@ -101,13 +111,16 @@ const deleteUser = async (req, res) => {
 const updateUser = async (req, res) => {
   try {
     const { id } = req.params
-    const { username, password, firstname, lastname, phone, address } = req.body
+    const { username, password, firstname, lastname, phone, address, car_id, house_id, edu_id } = req.body
 
     const updatedUser = await User.findByIdAndUpdate(
       id, 
-      { username, password, firstname, lastname, phone, address },
+      { username, password, firstname, lastname, phone, address, car_id, house_id, edu_id },
       { new: true }
     )
+      .populate("car_id")
+      .populate("house_id")
+      .populate("edu_id")
 
     if(!updatedUser) {
       return res.status(400).json({
