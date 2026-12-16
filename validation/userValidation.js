@@ -12,7 +12,9 @@ const registerValidationSchema = Joi.object({
     jinsi: Joi.string().valid("male", "female").optional(),
     address: Joi.string().allow("").optional(),
     phone: Joi.string().pattern(/^\+998\d{9}$/).optional(),
-    car_id: Joi.string().optional(),
+    car_id: Joi.string().length(24).hex().optional(),
+    house_id: Joi.string().length(24).hex().optional(),
+    edu_id: Joi.string().length(24).hex().optional(),
 })
 
 const updateUserValidationSchema = Joi.object({
@@ -20,6 +22,9 @@ const updateUserValidationSchema = Joi.object({
     password: Joi.string().min(8).max(30).pattern(passwordPattern).optional(),
     address: Joi.string().allow("").optional(),
     phone: Joi.string().pattern(/^\+998\d{9}$/).optional(),
+    car_id: Joi.string().length(24).hex().optional(),
+    house_id: Joi.string().length(24).hex().optional(),
+    edu_id: Joi.string().length(24).hex().optional(),
 })
 
 module.exports = {
