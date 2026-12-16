@@ -48,6 +48,9 @@ const { postRegister, getUsers, getUsersBydId, deleteUser, updateUser, searchUse
  *               phone:
  *                 type: string
  *                 description: Foydalanuvchining telefon raqami
+ *               car_id: 
+ *                 type: string
+ *                 description: Foydalanuvchining avtomobili uchun ma'lumot
  *     responses:
  *       '201':
  *         description: Foydalanuvchi muvaffaqiyatli ro'yxatdan o'tdi

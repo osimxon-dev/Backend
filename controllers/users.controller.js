@@ -13,6 +13,7 @@ const postRegister = async (req, res) => {
       jinsi,
       address,
       phone,
+      car_id
     } = req.body;
     const existingUser = await User.findOne({ username });
 
@@ -34,6 +35,7 @@ const postRegister = async (req, res) => {
         address,
         phone,
         password: hashedPassword,
+        car_id
       });
       await newUser.save();
       return res.status(201).json({
@@ -70,7 +72,7 @@ const getUsersBydId = async (req, res) => {
   try {
     const userId = req.params.id;
 
-    const user = await User.findById(userId);
+    const user = await User.findById(userId).populate("car_id");
     if (!user) {
       return res.status(404).json({ message: "User not found" });
     }
