@@ -12,7 +12,7 @@ const registerValidationSchema = Joi.object({
     jinsi: Joi.string().valid("male", "female").optional(),
     address: Joi.string().allow("").optional(),
     phone: Joi.string().pattern(/^\+998\d{9}$/).optional(),
-    productId: Joi.string().optional(),
+    car_id: Joi.string().optional(),
 })
 
 const updateUserValidationSchema = Joi.object({
