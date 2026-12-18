@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const mongoose = require("mongoose");
 const { User } = require("../model/userSchema");
 const bcrypt = require("bcrypt")
 
@@ -78,6 +79,13 @@ const getUsers = async (req, res) => {
 const getUsersBydId = async (req, res) => {
   try {
     const userId = req.params.id;
+
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
+      return res.status(400).json({
+        success: false,
+        message: "ID formati noto'g'ri",
+      });
+    }
 
     const user = await User.findById(userId)
       .populate("car_id")

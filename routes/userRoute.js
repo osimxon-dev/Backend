@@ -107,11 +107,12 @@ users.get("/getUsers", getUsers);
  *         description: Ichki server xatosi
  */
 
+users.get("/getUserById/:id", getUsersBydId)
 users.get("/getUsers/:id", getUsersBydId)
 
 /**
  * @swagger
- * /users/deleteUserById/{id}:
+ * /users/deleteUser/{id}:
  *   delete:
  *     summary: Delete a user by ID
  *     tags: [Users]
